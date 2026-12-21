@@ -17,7 +17,7 @@ export function expectedLogGrowth(pi: number, params: MarketParams): number {
   return params.pUp * Math.log(Math.max(r.up, 1e-12)) + (1 - params.pUp) * Math.log(Math.max(r.down, 1e-12))
 }
 
-/** Numerically maximize E[log(1+R_p)] over π in [0,1] or slightly beyond */
+/** Numerically maximize E[log(1+R_p)] over pi in [0,1] or slightly beyond */
 export function solveGrowthOptimal(params: MarketParams): number {
   let bestPi = 0
   let bestVal = -Infinity
@@ -70,7 +70,6 @@ export function simulateCumulativeProduct(
       const isUp = rng() < params.pUp
       const rRisky = isUp ? params.yUp : params.yDown
       const rPort = pi * rRisky + (1 - pi) * params.rf
-      const m = 1 / rPort   // SDF for growth-optimal (approx, ignoring risk-free adjustment if rf!=1)
 
       // For pure growth-optimal, M * (1+R*) = 1 exactly
       cumOpt *= (1 / rPort) * rPort   // stays 1
