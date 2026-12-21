@@ -85,5 +85,5 @@ Building an interactive, mathematically faithful laboratory that communicates a 
 Built by **Prakhar Gupta**
 
 - [Gmail](mailto:bestofprakhar@gmail.com)
-- [LinkedIn](https://www.linkedin.com/in/prakhar-gupta)
+- [LinkedIn](https://www.linkedin.com/in/prakhar-gupta-5b7250372/)
 - [Twitter / X](https://x.com/PrakharQuant)
