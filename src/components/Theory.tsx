@@ -44,7 +44,7 @@ export default function Theory() {
         <p className="mt-4">Built by <strong>Prakhar Gupta</strong></p>
         <div className="flex gap-4 mt-2">
           <a href="mailto:bestofprakhar@gmail.com" className="text-sky-400 hover:underline">Gmail</a>
-          <a href="https://www.linkedin.com/in/prakhar-gupta" className="text-sky-400 hover:underline" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/prakhar-gupta-5b7250372/" className="text-sky-400 hover:underline" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://x.com/PrakharQuant" className="text-sky-400 hover:underline" target="_blank" rel="noopener">Twitter / X</a>
         </div>
       </section>
