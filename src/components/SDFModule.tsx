@@ -8,7 +8,7 @@ export default function SDFModule() {
   const [yDown, setYDown] = useState(0.7)
   const [pUp, setPUp] = useState(0.5)
   const [t, setT] = useState(50)
-  const [seed, setSeed] = useState(42)
+  const [seed] = useState(42)
 
   const params: MarketParams = { rf, yUp, yDown, pUp }
   const piStar = useMemo(() => solveGrowthOptimal(params), [params])
@@ -45,7 +45,7 @@ export default function SDFModule() {
       <div>
         <h2 className="text-2xl font-bold">SDF / Growth-Optimal Portfolio</h2>
         <p className="text-slate-400 text-sm mt-1">
-          The unique asset with V_∞ = 1 is the growth-optimal (log-optimal / numéraire) portfolio satisfying 1 + R_t = 1/M_t a.s.
+          The unique asset with V_infinity = 1 is the growth-optimal (log-optimal / numeraire) portfolio satisfying 1 + R_t = 1/M_t a.s.
         </p>
       </div>
 
@@ -55,15 +55,15 @@ export default function SDFModule() {
           <input type="number" step="0.01" value={rf} onChange={e => setRf(+e.target.value)} className="w-full mt-1 bg-slate-800 border border-slate-700 rounded px-3 py-1.5" />
         </label>
         <label className="block text-sm">
-          <span className="text-xs text-slate-400">Y↑ risky</span>
+          <span className="text-xs text-slate-400">Y up risky</span>
           <input type="number" step="0.01" value={yUp} onChange={e => setYUp(+e.target.value)} className="w-full mt-1 bg-slate-800 border border-slate-700 rounded px-3 py-1.5" />
         </label>
         <label className="block text-sm">
-          <span className="text-xs text-slate-400">Y↓ risky</span>
+          <span className="text-xs text-slate-400">Y down risky</span>
           <input type="number" step="0.01" value={yDown} onChange={e => setYDown(+e.target.value)} className="w-full mt-1 bg-slate-800 border border-slate-700 rounded px-3 py-1.5" />
         </label>
         <label className="block text-sm">
-          <span className="text-xs text-slate-400">p↑</span>
+          <span className="text-xs text-slate-400">p up</span>
           <input type="number" step="0.01" min="0" max="1" value={pUp} onChange={e => setPUp(+e.target.value)} className="w-full mt-1 bg-slate-800 border border-slate-700 rounded px-3 py-1.5" />
         </label>
         <label className="block text-sm">
@@ -73,7 +73,7 @@ export default function SDFModule() {
       </div>
 
       <div className="bg-sky-950/40 border border-sky-800 rounded-lg p-4">
-        <div className="text-sm">Growth-optimal weight π* ≈ <span className="font-mono font-bold text-sky-400">{piStar.toFixed(4)}</span></div>
+        <div className="text-sm">Growth-optimal weight pi* approx <span className="font-mono font-bold text-sky-400">{piStar.toFixed(4)}</span></div>
         <div className="text-xs text-slate-400 mt-1">Maximizes E[log(portfolio gross return)]</div>
       </div>
 
@@ -93,7 +93,7 @@ export default function SDFModule() {
       </div>
 
       <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 text-sm">
-        <strong>Note:</strong> The unique asset with V_∞ = 1 is the growth-optimal / log-optimal / numéraire portfolio, satisfying 1 + R_t = 1 / M_t with probability 1. All other assets have V_∞ = 0 almost surely under the Kakutani dichotomy when the SDF is non-degenerate.
+        <strong>Note:</strong> The unique asset with V_infinity = 1 is the growth-optimal / log-optimal / numeraire portfolio, satisfying 1 + R_t = 1 / M_t with probability 1. All other assets have V_infinity = 0 almost surely under the Kakutani dichotomy when the SDF is non-degenerate.
       </div>
     </div>
   )
