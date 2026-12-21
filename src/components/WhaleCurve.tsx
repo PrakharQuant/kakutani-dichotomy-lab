@@ -5,7 +5,7 @@ import { simulatePaths, fairCoinDist, crossSectionalHistogram } from '../lib/sim
 export default function WhaleCurve() {
   const [nPaths, setNPaths] = useState(2000)
   const [t, setT] = useState(100)
-  const [seed, setSeed] = useState(42)
+  const [seed] = useState(42)
 
   const dist = fairCoinDist()
   const result = useMemo(() => simulatePaths(nPaths, t, dist, seed), [nPaths, t, seed])
@@ -39,7 +39,7 @@ export default function WhaleCurve() {
             <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
             <XAxis dataKey="bin" scale="log" domain={['auto', 'auto']} stroke="#94a3b8" tickFormatter={(v) => v.toExponential(1)} />
             <YAxis stroke="#94a3b8" />
-            <Tooltip contentStyle={{ background: '#0f172a', border: '1px solid #334155' }} formatter={(v: any) => [v, 'Count']} labelFormatter={(l) => `Wealth ≈ ${Number(l).toExponential(2)}`} />
+            <Tooltip contentStyle={{ background: '#0f172a', border: '1px solid #334155' }} formatter={(v: any) => [v, 'Count']} labelFormatter={(l) => `Wealth approx ${Number(l).toExponential(2)}`} />
             <Bar dataKey="count" fill="#38bdf8" />
           </BarChart>
         </ResponsiveContainer>
